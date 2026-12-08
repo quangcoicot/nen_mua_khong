@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nên mua không?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <header class="head">
+    <div>
+      <h1>Nên mua không?</h1>
+      <p class="sub">Điền thông tin món đồ, nhận gợi ý trước khi bỏ tiền ra.</p>
+    </div>
+    <button id="logout" hidden>Đăng xuất</button>
+  </header>
+
+  <section id="login" class="login" hidden>
+    <h2>Nhập mật khẩu</h2>
+    <label for="pw">Mật khẩu</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <p id="loginerr" class="err" role="alert"></p>
+    <button class="main" id="loginbtn">Đăng nhập</button>
+  </section>
+
+  <div id="app" hidden>
+    <div id="stats" class="stats"></div>
+
+    <div class="grid">
+      <section>
+        <h2>Món muốn mua</h2>
+        <label for="name">Tên sản phẩm</label>
+        <input id="name" maxlength="120" placeholder="Ví dụ: Tai nghe không dây">
+
+        <div class="row">
+          <div><label for="price">Giá (VNĐ)</label>
+            <input id="price" type="number" min="0" inputmode="numeric" placeholder="1500000"></div>
+          <div><label for="link">Đường link</label>
+            <input id="link" type="url" placeholder="https://..."></div>
+        </div>
+
+        <label for="purpose">Mua để làm gì?</label>
+        <input id="purpose" maxlength="160" placeholder="Ví dụ: nghe nhạc khi đi làm">
+
+        <div class="row">
+          <div><label for="urgency">Mức cấp thiết</label>
+            <select id="urgency">
+              <option value="50">Cần ngay</option>
+              <option value="30" selected>Khá cần</option>
+              <option value="10">Chỉ là muốn</option>
+            </select></div>
+          <div><label for="freq">Tần suất dùng</label>
+            <select id="freq">
+              <option value="50">Hằng ngày</option>
+              <option value="35" selected>Hằng tuần</option>
+              <option value="20">Thỉnh thoảng</option>
+              <option value="5">Hiếm khi</option>
+            </select></div>
+        </div>
+
+        <div class="row">
+          <div><label for="sim">Đã có món tương tự?</label>
+            <select id="sim">
+              <option value="0" selected>Chưa có</option>
+              <option value="1">Đã có</option>
+            </select></div>
+          <div><label for="budget">Ngân sách còn lại (VNĐ)</label>
+            <input id="budget" type="number" min="0" inputmode="numeric" placeholder="5000000"></div>
+        </div>
+
+        <div id="verdict" class="verdict" aria-live="polite"></div>
+        <button class="main" id="save">Lưu vào danh sách</button>
+      </section>
+
+      <section>
+        <h2>Danh sách</h2>
+        <div class="tabs" id="tabs">
+          <button data-tab="pending" class="on">Đang chờ</button>
+          <button data-tab="bought">Đã mua</button>
+          <button data-tab="skipped">Đã bỏ qua</button>
+        </div>
+        <div id="list"></div>
+        <div class="tools">
+          <button id="export">Xuất file backup</button>
+          <button id="importbtn">Nhập từ file</button>
+          <input id="importfile" type="file" accept="application/json" hidden>
+        </div>
+        <p id="mode" class="mode"></p>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
