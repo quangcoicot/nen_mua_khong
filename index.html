@@ -1,98 +1,374 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nên mua không?</title>
+<meta charset="UTF-8">
+<title>Nên Mua Không? — Tra Cứu & Cân Nhắc Mua Sắm Thông Minh</title>
+<meta name="claude:search" content="Trợ lý mua sắm hai trong một: gõ tên sản phẩm để tra cứu giá, review, cộng đồng và sàn TMĐT trên 11 nền tảng, rồi chấm điểm có nên mua theo ngân sách, chi phí mỗi lần dùng, giờ công và chờ hạ nhiệt. Giao diện xanh cobalt và vàng nắng.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['"Be Vietnam Pro"','system-ui','sans-serif'],display:['"Plus Jakarta Sans"','system-ui','sans-serif']},
+colors:{brand:{50:'#EFF6FF',100:'#DBEAFE',200:'#BFDBFE',300:'#93C5FD',400:'#60A5FA',500:'#2563EB',600:'#1D4ED8',700:'#1E40AF'},
+sun:{50:'#FEFCE8',100:'#FEF9C3',200:'#FEF08A',300:'#FDE047',400:'#FACC15',500:'#EAB308',600:'#CA8A04'}},
+animation:{'float-slow':'float 6s ease-in-out infinite','float-rev':'floatR 7s ease-in-out infinite'},
+keyframes:{float:{'0%,100%':{transform:'translateY(0) rotate(0)'},'50%':{transform:'translateY(-12px) rotate(4deg)'}},floatR:{'0%,100%':{transform:'translateY(0) rotate(0)'},'50%':{transform:'translateY(10px) rotate(-4deg)'}}}}}}
+</script>
+<style type="text/tailwindcss">
+@layer components{
+.chip{@apply px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border bg-brand-50/70 hover:bg-brand-100/80 text-slate-700 border-brand-200/80 transition active:scale-95}
+.chip.on{@apply bg-brand-500 text-white border-brand-500 shadow-sm}
+.gbtn{@apply px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-500 text-brand-600 hover:text-white border border-brand-200 hover:border-brand-500 font-semibold text-xs sm:text-sm transition active:scale-95}
+.pc{@apply flex flex-col gap-2.5 text-left p-4 rounded-2xl bg-brand-50/40 hover:bg-white border border-brand-200/70 hover:border-brand-500 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-500/15 active:scale-[0.98]}
+.inp{@apply w-full px-3.5 py-2.5 rounded-xl bg-brand-50/50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15}
+.lbl{@apply block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5 mt-4}
+.box{@apply bg-white rounded-3xl border border-brand-200/80 p-5 sm:p-7}
+.ck{@apply flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 mt-3 cursor-pointer}
+.ck input{@apply w-4 h-4 accent-brand-500}
+.v{@apply mt-5 p-4 rounded-2xl bg-slate-50 border-l-4 border-slate-300 transition-all}
+.v.ok{@apply bg-emerald-50 border-emerald-500}.v.wa{@apply bg-sun-50 border-sun-400}.v.no{@apply bg-rose-50 border-rose-500}
+.v h3{@apply font-display font-extrabold text-base text-slate-800}
+.v.ok h3{@apply text-emerald-700}.v.wa h3{@apply text-amber-800}.v.no h3{@apply text-rose-700}
+.v ul{@apply mt-2 space-y-1 list-disc list-inside text-xs sm:text-[13px] text-slate-700}
+.meta{@apply text-xs text-slate-500 mt-2}
+.bar{@apply h-1.5 rounded-full bg-slate-200 mt-2 overflow-hidden}.bar i{@apply block h-full bg-brand-500 transition-all}
+.main{@apply w-full mt-5 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-display font-bold shadow-lg shadow-brand-500/30 transition active:scale-[0.99]}
+.tabs{@apply inline-flex p-1 rounded-2xl bg-brand-50 border border-brand-200/70 flex-wrap}
+.tabs button{@apply px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-600 transition}
+.tabs button.on{@apply bg-brand-500 text-white font-bold shadow-sm hover:text-white}
+.it{@apply p-4 rounded-2xl bg-brand-50/40 hover:bg-white border border-brand-200/70 transition mb-3.5}
+.it .t{@apply flex items-start justify-between gap-3 font-display font-bold text-base text-slate-900}
+.pr{@apply font-display font-extrabold text-brand-600 shrink-0}
+.it p{@apply mt-2 text-xs text-slate-500}
+.tag{@apply ml-2 text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-md align-middle}
+.tag.ok{@apply bg-emerald-100 text-emerald-700}.tag.wa{@apply bg-sun-100 text-amber-800 border border-sun-300/70}.tag.no{@apply bg-rose-100 text-rose-700}
+.row{@apply mt-3 pt-3 border-t border-brand-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5}
+.row .meta{@apply mt-0 font-semibold text-amber-700}
+.it button,.foot button{@apply px-3.5 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-semibold text-xs transition active:scale-95}
+.it button.p{@apply bg-brand-600 hover:bg-brand-700 text-white border-brand-600}
+.it button:disabled{@apply opacity-40 cursor-not-allowed}
+.empty{@apply py-12 px-4 text-center rounded-2xl bg-brand-50/40 border border-dashed border-brand-200 text-sm text-slate-500}
+.stat{@apply bg-white rounded-3xl p-5 sm:p-6 relative overflow-hidden transition hover:-translate-y-0.5}
+.stat small{@apply text-xs sm:text-sm font-bold text-slate-500 uppercase tracking-wider}
+.stat div{@apply font-display font-extrabold text-2xl sm:text-3xl tracking-tight mt-2}
+.fl{@apply hidden sm:flex items-center justify-center w-14 h-14 rounded-2xl bg-white/95 border border-brand-200 shadow-md text-2xl absolute}
+}
+</style>
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background-color:#F8FAFC;background-image:radial-gradient(rgba(37,99,235,.16) 1.4px,transparent 1.4px),linear-gradient(to right,rgba(37,99,235,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(37,99,235,.04) 1px,transparent 1px);background-size:24px 24px,48px 48px,48px 48px}
+.box,.stat{box-shadow:0 12px 32px -10px rgba(37,99,235,.14),0 4px 12px -4px rgba(15,23,42,.04)}
+.hero{box-shadow:0 24px 50px -15px rgba(37,99,235,.2),0 8px 20px -6px rgba(15,23,42,.05)}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#93C5FD;border-radius:9999px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;z-index:50;display:grid;gap:8px}
+#toast div{background:#1D4ED8;color:#fff;padding:12px 16px;border-radius:16px;font-size:13px;max-width:320px;box-shadow:0 8px 20px rgba(37,99,235,.3)}
+</style>
 </head>
-<body>
-<main>
-  <header class="head">
-    <div>
-      <h1>Nên mua không?</h1>
-      <p class="sub">Điền thông tin món đồ, nhận gợi ý trước khi bỏ tiền ra.</p>
-    </div>
-    <button id="logout" hidden>Đăng xuất</button>
-  </header>
+<body class="font-sans text-slate-800 antialiased min-h-screen flex flex-col relative overflow-x-hidden selection:bg-brand-500 selection:text-white">
+<div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+<div class="absolute -top-28 -right-28 w-[30rem] h-[30rem] bg-gradient-to-br from-brand-200/45 via-sun-100/40 to-transparent rounded-full blur-3xl"></div>
+<div class="absolute -bottom-32 -left-32 w-[30rem] h-[30rem] bg-gradient-to-tr from-brand-200/40 via-emerald-100/35 to-transparent rounded-full blur-3xl"></div>
+<svg class="hidden md:block absolute bottom-6 left-0 w-72 h-72 text-brand-300/30" viewBox="0 0 240 240" fill="none"><path d="M-20 45 C 45 20, 75 110, 145 85 C 215 60, 200 165, 260 140" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M-20 75 C 45 50, 75 140, 145 115 C 215 90, 200 195, 260 170" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" stroke-linecap="round"/></svg>
+<svg class="hidden md:block absolute bottom-4 right-4 w-72 h-72 text-brand-300/30" viewBox="0 0 240 240" fill="none"><circle cx="180" cy="180" r="45" stroke="currentColor" stroke-width="2"/><circle cx="180" cy="180" r="72" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 8"/><circle cx="180" cy="180" r="98" stroke="currentColor" stroke-width="1"/></svg>
+</div>
 
-  <section id="login" class="login" hidden>
-    <h2>Nhập mật khẩu</h2>
-    <label for="pw">Mật khẩu</label>
-    <input id="pw" type="password" autocomplete="current-password">
-    <p id="loginerr" class="err" role="alert"></p>
-    <button class="main" id="loginbtn">Đăng nhập</button>
-  </section>
+<nav class="relative z-20 bg-white/85 backdrop-blur-md border-b border-brand-100 sticky top-0">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+<a href="#" class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center text-white shadow-sm">🛡</div>
+<span class="font-display font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">Nên Mua <span class="text-brand-500">Không?</span></span></a>
+<div class="flex gap-2"><a href="#search" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-brand-50 hover:bg-brand-500 text-brand-600 hover:text-white border border-brand-200 hover:border-brand-500 transition">🔍 Tra cứu</a><a href="#consider" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-brand-50 hover:bg-brand-500 text-brand-600 hover:text-white border border-brand-200 hover:border-brand-500 transition">⚖️ Cân nhắc</a></div>
+</div></nav>
 
-  <div id="app" hidden>
-    <div id="stats" class="stats"></div>
+<section class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-4 sm:pb-6">
+<div class="hero relative rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-br from-white via-brand-50/90 to-sun-50/90 border border-brand-200/90 overflow-hidden px-6 py-12 sm:px-12 sm:py-16 lg:py-20 text-center">
+<div class="pointer-events-none absolute inset-0 overflow-hidden">
+<div class="absolute inset-0 opacity-45" style="background-image:radial-gradient(#2563EB 1.2px,transparent 1.2px);background-size:22px 22px"></div>
+<div class="absolute -top-20 -left-20 w-72 h-72 bg-gradient-to-br from-brand-400/25 to-sky-300/15 rounded-full blur-2xl"></div>
+<div class="absolute -bottom-24 -right-24 w-80 h-80 bg-gradient-to-tl from-sun-400/25 to-brand-300/15 rounded-full blur-2xl"></div>
+<svg class="absolute top-0 right-0 w-72 sm:w-96 h-72 sm:h-96 text-brand-400/25" viewBox="0 0 300 300" fill="none"><path d="M40 -20 C 90 60, 180 40, 210 120 C 240 200, 310 180, 340 260" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M80 -20 C 130 60, 220 40, 250 120 C 280 200, 350 180, 380 260" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" stroke-linecap="round"/><circle cx="235" cy="65" r="36" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5"/><circle cx="235" cy="65" r="56" stroke="currentColor" stroke-width="1"/></svg>
+<svg class="absolute bottom-0 left-0 w-64 sm:w-80 h-64 sm:h-80 text-brand-400/25" viewBox="0 0 260 260" fill="none"><circle cx="40" cy="220" r="55" stroke="currentColor" stroke-width="2"/><circle cx="40" cy="220" r="85" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 6"/><circle cx="40" cy="220" r="115" stroke="currentColor" stroke-width="1"/></svg>
+<div class="fl top-10 left-10 animate-float-slow">🛍</div><div class="fl top-12 right-12 animate-float-rev">🛡</div>
+<div class="fl !w-12 !h-12 !text-xl bottom-10 left-16 animate-float-rev border-sun-300">✨</div><div class="fl !w-12 !h-12 !text-xl bottom-12 right-16 animate-float-slow border-emerald-200">🐷</div>
+</div>
+<div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-brand-200 shadow-sm text-brand-600 text-xs sm:text-sm font-bold tracking-wide mb-5"><span class="w-2 h-2 rounded-full bg-sun-400 ring-2 ring-brand-500/30 animate-ping"></span>TRỢ LÝ CHI TIÊU TỈNH TÁO • HẠ NHIỆT THÔNG MINH</div>
+<h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight leading-[1.15] uppercase">NÊN MUA <span class="bg-gradient-to-r from-brand-600 via-brand-500 to-sky-500 bg-clip-text text-transparent">KHÔNG?</span></h1>
+<p class="mt-4 sm:mt-5 text-sm sm:text-lg text-slate-600 font-medium max-w-2xl leading-relaxed">Tra cứu giá và review đa kênh, rồi chấm điểm khách quan và chờ hạ nhiệt trước khi xuống tiền.</p>
+<a href="#search" class="mt-7 sm:mt-9 w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-display font-bold text-sm sm:text-base shadow-xl shadow-brand-500/30 flex items-center justify-center gap-2.5 transition hover:-translate-y-0.5 active:scale-95">Bắt đầu cân nhắc ngay <span class="text-sun-300">↓</span></a>
+<div class="mt-8 pt-6 border-t border-brand-200/70 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-600"><span>🔎 Tra cứu 11 nền tảng</span><span>✅ Chấm điểm thông minh</span><span>⏳ Hạ nhiệt theo giá</span><span>🐷 Đo tiền tiết kiệm</span></div>
+</div></div></section>
 
-    <div class="grid">
-      <section>
-        <h2>Món muốn mua</h2>
-        <label for="name">Tên sản phẩm</label>
-        <input id="name" maxlength="120" placeholder="Ví dụ: Tai nghe không dây">
+<main id="dashboard" class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-12 space-y-6 sm:space-y-8 scroll-mt-14">
+<section id="search" class="box relative overflow-hidden scroll-mt-16">
+<div class="text-center max-w-2xl mx-auto mb-6"><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">Bạn đang muốn tìm hiểu <span class="text-brand-500">sản phẩm</span> nào?</h2><p class="text-xs sm:text-sm text-slate-500 mt-1.5">Gõ một lần, chọn từ khóa mở rộng rồi bấm vào nền tảng muốn tra cứu. Ưng món nào thì đưa thẳng sang bước cân nhắc bên dưới.</p></div>
+<div class="max-w-3xl mx-auto">
+<div class="relative flex items-center"><span class="absolute left-4 text-lg pointer-events-none">🔍</span><input id="q" autocomplete="off" placeholder="Ví dụ: Tai nghe Sony WH-1000XM5, Nồi chiên không dầu Philips..." class="inp !pl-12 !pr-36 !py-4 !text-base !border-2 !border-brand-200 !rounded-2xl font-medium"><button type="button" id="clr" class="hidden absolute right-28 sm:right-32 w-8 h-8 rounded-full bg-slate-200/80 hover:bg-brand-100 text-slate-600" aria-label="Xoá">✕</button><a id="go" data-g="1" data-i="0" href="#" target="_blank" rel="noopener noreferrer" class="absolute right-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-display font-bold text-xs sm:text-sm shadow-md shadow-brand-500/30">Tìm ngay →</a></div>
+<div class="mt-5"><div class="flex justify-between items-center mb-2.5"><span class="text-xs font-bold uppercase tracking-wider text-slate-500">✨ Từ khóa thông minh</span><button type="button" id="rst" class="hidden text-xs font-semibold text-brand-600 hover:underline">Bỏ chọn tất cả</button></div><div id="chips" class="flex flex-wrap gap-2"></div></div>
+<div class="mt-5 p-4 rounded-2xl bg-gradient-to-r from-brand-50 to-sun-50/70 border border-brand-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div class="min-w-0 flex-1"><span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 block mb-0.5">Chuỗi từ khóa hoàn chỉnh:</span><p id="fq" class="text-sm sm:text-base font-bold text-slate-800 truncate"></p></div><div class="flex gap-2 shrink-0"><button type="button" id="cp" class="gbtn">📋 Copy</button><button type="button" id="tocon" class="gbtn !bg-brand-500 !text-white">➕ Đưa vào cân nhắc</button></div></div>
+<div id="hs" class="hidden mt-5 pt-4 border-t border-brand-100"><div class="flex justify-between mb-2"><span class="text-xs font-semibold text-slate-500">🕘 Sản phẩm vừa tra cứu:</span><button type="button" id="hclr" class="text-xs text-slate-400 hover:text-rose-500">Xóa lịch sử</button></div><div id="hl" class="flex flex-wrap gap-2"></div></div>
+</div>
+<div id="plat" class="space-y-5 mt-8"></div>
+</section>
+<div id="consider" class="scroll-mt-16"></div>
+<section class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+<div class="stat border border-emerald-200/90"><small>Đã tránh được</small><div id="sA" class="text-emerald-600"></div><p class="text-xs text-slate-400 mt-1">Tiền tiết kiệm từ các món đã bỏ qua</p></div>
+<div class="stat border border-brand-200/80"><small>Đã mua</small><div id="sB" class="text-brand-600"></div><p class="text-xs text-slate-400 mt-1">Tổng chi tiêu các món đã quyết định mua</p></div>
+<div class="stat !bg-gradient-to-br from-white to-sun-50/90 border border-sun-300/80"><small class="!text-amber-800">Đang chờ</small><div id="sP" class="text-amber-600"></div><p class="text-xs text-amber-700/80 mt-1">Tổng giá trị các món đang hạ nhiệt</p></div>
+</section>
 
-        <div class="row">
-          <div><label for="price">Giá (VNĐ)</label>
-            <input id="price" type="number" min="0" inputmode="numeric" placeholder="1500000"></div>
-          <div><label for="link">Đường link</label>
-            <input id="link" type="url" placeholder="https://..."></div>
-        </div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+<section class="box lg:col-span-5">
+<h2 class="font-display font-extrabold text-xl text-slate-900 flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl bg-brand-100 flex items-center justify-center text-base">✏️</span>Món muốn mua</h2>
+<label class="lbl" for="name">Tên sản phẩm <span class="text-brand-500">*</span></label><input id="name" class="inp" placeholder="Ví dụ: Tai nghe không dây"><button type="button" id="fromform" class="mt-1.5 text-xs font-semibold text-brand-600 hover:underline">🔍 Tra cứu giá & review món này</button>
+<div class="grid sm:grid-cols-2 gap-3.5"><div><label class="lbl" for="price">Giá (VNĐ) <span class="text-brand-500">*</span></label><input id="price" type="number" min="0" step="1000" class="inp" placeholder="1500000"></div>
+<div><label class="lbl" for="link">Đường link</label><input id="link" type="url" class="inp" placeholder="https://..."></div></div>
+<label class="lbl" for="purpose">Mua để làm gì?</label><input id="purpose" class="inp" placeholder="Ví dụ: nghe nhạc khi đi làm">
+<div class="grid sm:grid-cols-2 gap-3.5"><div><label class="lbl" for="urg">Mức cấp thiết</label><select id="urg" class="inp"><option value="critical">Cực kỳ cần thiết</option><option value="needed" selected>Khá cần</option><option value="nice">Có cũng được</option><option value="impulse">Chỉ là nhất thời / Giải trí</option></select></div>
+<div><label class="lbl" for="freq">Tần suất dùng</label><select id="freq" class="inp"><option value="daily">Hằng ngày</option><option value="weekly" selected>Hằng tuần</option><option value="monthly">Vài lần mỗi tháng</option><option value="rarely">Hiếm khi dùng</option></select></div></div>
+<div class="grid sm:grid-cols-2 gap-3.5"><div><label class="lbl" for="ex">Đã có món tương tự?</label><select id="ex" class="inp"><option value="none">Chưa có</option><option value="broken">Có nhưng đã cũ / hỏng</option><option value="extra">Đã có món dùng tốt</option></select></div>
+<div><label class="lbl" for="life">Dùng được bao lâu?</label><select id="life" class="inp"><option value="1">Khoảng 1 năm</option><option value="2" selected>Khoảng 2 năm</option><option value="4">Khoảng 4 năm</option><option value="8">8 năm trở lên</option></select></div></div>
+<div class="grid sm:grid-cols-2 gap-3.5"><div><label class="lbl" for="bud">Ngân sách còn lại (VNĐ)</label><input id="bud" type="number" min="0" step="10000" class="inp" placeholder="2000000"></div>
+<div><label class="lbl" for="inc">Thu nhập/tháng (tuỳ chọn)</label><input id="inc" type="number" min="0" step="100000" class="inp" placeholder="12000000"></div></div>
+<label class="ck"><input type="checkbox" id="fomo"> Đang bị kích thích bởi giảm giá / flash sale / thấy người khác mua</label>
+<label class="ck"><input type="checkbox" id="wish"> Tôi đã muốn món này hơn 2 tuần rồi</label>
+<div class="v" id="vb"><h3>Chưa có gợi ý</h3><div class="meta">Nhập giá và ngân sách để xem kết quả.</div></div>
+<button class="main" id="save">🔖 Lưu vào danh sách</button>
+</section>
 
-        <label for="purpose">Mua để làm gì?</label>
-        <input id="purpose" maxlength="160" placeholder="Ví dụ: nghe nhạc khi đi làm">
-
-        <div class="row">
-          <div><label for="urgency">Mức cấp thiết</label>
-            <select id="urgency">
-              <option value="50">Cần ngay</option>
-              <option value="30" selected>Khá cần</option>
-              <option value="10">Chỉ là muốn</option>
-            </select></div>
-          <div><label for="freq">Tần suất dùng</label>
-            <select id="freq">
-              <option value="50">Hằng ngày</option>
-              <option value="35" selected>Hằng tuần</option>
-              <option value="20">Thỉnh thoảng</option>
-              <option value="5">Hiếm khi</option>
-            </select></div>
-        </div>
-
-        <div class="row">
-          <div><label for="sim">Đã có món tương tự?</label>
-            <select id="sim">
-              <option value="0" selected>Chưa có</option>
-              <option value="1">Đã có</option>
-            </select></div>
-          <div><label for="budget">Ngân sách còn lại (VNĐ)</label>
-            <input id="budget" type="number" min="0" inputmode="numeric" placeholder="5000000"></div>
-        </div>
-
-        <div id="verdict" class="verdict" aria-live="polite"></div>
-        <button class="main" id="save">Lưu vào danh sách</button>
-      </section>
-
-      <section>
-        <h2>Danh sách</h2>
-        <div class="tabs" id="tabs">
-          <button data-tab="pending" class="on">Đang chờ</button>
-          <button data-tab="bought">Đã mua</button>
-          <button data-tab="skipped">Đã bỏ qua</button>
-        </div>
-        <div id="list"></div>
-        <div class="tools">
-          <button id="export">Xuất file backup</button>
-          <button id="importbtn">Nhập từ file</button>
-          <input id="importfile" type="file" accept="application/json" hidden>
-        </div>
-        <p id="mode" class="mode"></p>
-      </section>
-    </div>
-  </div>
+<section class="box lg:col-span-7 flex flex-col justify-between min-h-[560px]">
+<div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+<h2 class="font-display font-extrabold text-xl text-slate-900 flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl bg-brand-100 flex items-center justify-center text-base">📋</span>Danh sách</h2>
+<div class="tabs" id="tabs"></div></div>
+<div id="list" class="max-h-[580px] overflow-y-auto pr-1"></div>
+<p id="ins" class="mt-4 text-xs text-slate-500"></p>
+</div>
+<div class="foot mt-6 pt-4 border-t border-brand-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex gap-2.5"><button data-act="export">⬇ Xuất file backup</button><button data-act="import">⬆ Nhập từ file (gộp)</button><input type="file" id="file" accept=".json" hidden></div>
+<p class="text-xs text-slate-400">Dữ liệu lưu tự động trên trình duyệt này.</p></div>
+</section>
+</div>
 </main>
-<script src="js/app.js"></script>
+<footer class="relative z-10 bg-white/85 border-t border-brand-100 py-5"><div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+<p class="font-medium"><span class="font-bold text-brand-600">Nên Mua Không?</span> — Trợ lý cân nhắc chi tiêu thông minh & chống mua sắm bốc đồng.</p><a href="#" class="text-brand-600 hover:text-brand-700 font-semibold">Lên đầu trang ↑</a></div></footer>
+<div id="toast" aria-live="polite"></div>
+<script>
+const K='nmk_v3',H=3600e3;
+const $=id=>document.getElementById(id);
+const F=['name','price','link','purpose','urg','freq','ex','life','bud','inc','fomo','wish'].reduce((o,k)=>(o[k]=$(k),o),{});
+let items=[],tab='pending',armed=null;
+const vnd=n=>(Math.round(Number(n)||0)).toLocaleString('vi-VN')+' đ';
+const esc=s=>{const d=document.createElement('div');d.textContent=String(s??'');return d.innerHTML};
+const safeUrl=u=>{try{const p=new URL(u);return /^https?:$/.test(p.protocol)?p.href:''}catch{return''}};
+const num=el=>{const v=parseFloat(el.value);return isNaN(v)?null:v};
+
+function store(){try{localStorage.setItem(K,JSON.stringify({items,bud:F.bud.value,inc:F.inc.value}))}catch{}}
+function load(){try{const d=JSON.parse(localStorage.getItem(K)||'null');if(d){items=clean(d.items);F.bud.value=d.bud??'';F.inc.value=d.inc??''}}catch{}}
+function clean(arr){ // validate dữ liệu nhập vào
+ if(!Array.isArray(arr))return [];
+ return arr.filter(i=>i&&typeof i.name==='string'&&Number(i.price)>0).slice(0,2000).map(i=>({
+  id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+  name:i.name.slice(0,120),price:Math.round(Number(i.price)),link:safeUrl(i.link),purpose:String(i.purpose||'').slice(0,160),
+  status:['pending','bought','skipped'].includes(i.status)?i.status:'pending',
+  label:String(i.label||'').slice(0,40),vt:['ok','wa','no'].includes(i.vt)?i.vt:'wa',
+  reasons:Array.isArray(i.reasons)?i.reasons.slice(0,3).map(x=>String(x).slice(0,200)):[],
+  score:Number(i.score)||0,coolMs:Number(i.coolMs)||24*H,deducted:Number(i.deducted)||0,
+  createdAt:Number(i.createdAt)||Date.now()}));
+}
+
+// ---------- Bộ não chấm điểm ----------
+const USES={daily:365,weekly:52,monthly:12,rarely:3};
+function coolHours(price,urg,fomo){
+ let h=price<200e3?6:price<1e6?24:price<5e6?48:72;
+ if(urg==='critical')h=Math.max(1,Math.round(h/4));
+ if(urg==='impulse')h=Math.round(h*1.5);
+ if(fomo)h+=24;
+ return h;
+}
+function verdict(){
+ const price=num(F.price),bud=num(F.bud);
+ if(!price||price<=0||bud===null||bud<0)return null;
+ const inc=num(F.inc),urg=F.urg.value,fr=F.freq.value,ex=F.ex.value,yrs=+F.life.value;
+ let s=50;const R=[];const add=(d,t)=>{s+=d;R.push({d,t})};
+ const r=bud===0?9:price/bud;
+ if(price>bud)add(-45,`Giá ${vnd(price)} vượt ngân sách còn lại ${vnd(bud)}.`);
+ else add(Math.round(10-r*40),r<.35?`Chỉ chiếm ${Math.round(r*100)}% ngân sách, khá nhẹ.`:`Chiếm ${Math.round(r*100)}% ngân sách còn lại${r>=.7?', dễ cạn quỹ dự phòng':''}.`);
+ const uses=USES[fr]*yrs,cpu=price/uses;
+ if(price>=200e3){
+  if(cpu<5e3)add(9,`Dùng đều đặn nên chỉ ~${vnd(cpu)}/lần, rất đáng.`);
+  else if(cpu<30e3)add(0,`Khoảng ${vnd(cpu)}/lần dùng, ở mức chấp nhận được.`);
+  else if(cpu<100e3)add(-8,`Tới ~${vnd(cpu)}/lần dùng, hơi đắt so với tần suất.`);
+  else add(-16,`Tới ~${vnd(cpu)}/lần dùng, rất đắt so với mức độ sử dụng.`);
+ }
+ add({critical:25,needed:10,nice:-10,impulse:-28}[urg],{critical:'Thật sự cần cho công việc/sinh hoạt.',needed:'Khá cần nhưng chưa khẩn cấp.',nice:'Chỉ ở mức "có cũng được".',impulse:'Xuất phát từ cảm hứng nhất thời, dễ chán sau vài ngày.'}[urg]);
+ add({daily:12,weekly:5,monthly:-8,rarely:-20}[fr],{daily:'Dùng hằng ngày nên khai thác tốt.',weekly:'Dùng đều hằng tuần.',monthly:'Chỉ dùng vài lần mỗi tháng.',rarely:'Hiếm khi dùng, nguy cơ bỏ xó.'}[fr]);
+ if(ex==='broken')add(14,'Món cũ đã hỏng/xuống cấp, thay thế là hợp lý.');
+ if(ex==='extra')add(-26,'Đã có món tương tự dùng tốt, mua thêm bị trùng.');
+ if(F.fomo.checked)add(-14,'Bị kích thích bởi khuyến mãi/đám đông, đây là bẫy phổ biến.');
+ if(F.wish.checked)add(10,'Muốn từ hơn 2 tuần, ít khả năng chỉ là bốc đồng.');
+ if(!F.purpose.value.trim())add(-6,'Chưa nêu được mua để làm gì.');
+ let hrs=null;
+ if(inc>0){hrs=price/(inc/176);if(hrs>40)add(-10,`Tương đương ${Math.round(hrs)} giờ làm việc, hơn một tuần lương.`);else if(hrs<2)add(4,`Chỉ khoảng ${hrs.toFixed(1)} giờ làm việc.`)}
+ s=Math.max(0,Math.min(100,Math.round(s)));
+ const top=R.filter(x=>x.d!==0||R.length<3).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3).map(x=>x.t);
+ const type=(price>bud||s<40)?'no':s<65?'wa':'ok';
+ const label={no:'KHÔNG NÊN MUA',wa:'CÂN NHẮC KỸ',ok:'NÊN MUA'}[type];
+ // độ chắc chắn: càng nhiều tín hiệu cùng chiều thì càng chắc
+ const pos=R.filter(x=>x.d>0).length,neg=R.filter(x=>x.d<0).length;
+ const conf=Math.abs(s-52)>=25&&Math.min(pos,neg)<=1?'cao':Math.abs(s-52)>=12?'vừa':'thấp (tín hiệu trái chiều)';
+ return{type,label,s,top,cpu:price>=200e3?cpu:null,hrs,cool:coolHours(price,urg,F.fomo.checked),conf,gap:price>bud?price-bud:0};
+}
+function showVerdict(){
+ const v=verdict(),b=$('vb');
+ if(!v){b.className='v';b.innerHTML='<h3>Chưa có gợi ý</h3><div class="meta">Nhập giá và ngân sách để xem kết quả.</div>';return}
+ b.className='v '+v.type;
+ b.innerHTML=`<h3>${v.label} · ${v.s}/100</h3><div class="bar"><i style="width:${v.s}%"></i></div><ul>${v.top.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <div class="meta">Độ tin cậy: ${v.conf}. Thời gian hạ nhiệt đề xuất: <b>${v.cool} giờ</b>.${v.hrs?` Giá = ${v.hrs.toFixed(1)} giờ công.`:''}${v.gap?` Còn thiếu ${vnd(v.gap)} nữa mới đủ tiền.`:''}</div>`;
+}
+
+// ---------- Hành động ----------
+function toast(m){const d=document.createElement('div');d.textContent=m;$('toast').append(d);setTimeout(()=>d.remove(),3200)}
+function save(){
+ const name=F.name.value.trim(),price=num(F.price);
+ if(!name||!price||price<=0){toast('Cần nhập tên và giá hợp lệ.');return}
+ const v=verdict()||{type:'wa',label:'CÂN NHẮC KỸ',s:0,top:['Chưa nhập ngân sách nên chưa chấm điểm đầy đủ.'],cool:24};
+ items.unshift({id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,price,link:safeUrl(F.link.value.trim()),purpose:F.purpose.value.trim(),
+  status:'pending',label:v.label,vt:v.type,reasons:v.top,score:v.s,coolMs:v.cool*H,deducted:0,createdAt:Date.now()});
+ ['name','price','link','purpose'].forEach(k=>F[k].value='');F.fomo.checked=F.wish.checked=false;
+ store();tab='pending';render();showVerdict();toast(`Đã lưu, hạ nhiệt ${v.cool} giờ.`);
+}
+function setStatus(id,st){
+ const it=items.find(i=>i.id===id);if(!it)return;
+ let bud=num(F.bud);
+ if(st==='bought'&&bud!==null){it.deducted=Math.min(bud,it.price);F.bud.value=bud-it.deducted}
+ else if(it.status==='bought'&&st!=='bought'&&bud!==null){F.bud.value=bud+(it.deducted||0);it.deducted=0}
+ it.status=st;it.decidedAt=Date.now();store();render();showVerdict();
+ toast(st==='skipped'?`Giỏi! Tránh được ${vnd(it.price)}.`:st==='bought'?'Đã ghi nhận mua, đã trừ ngân sách.':'Đã chuyển về danh sách chờ.');
+}
+function del(id){
+ if(armed!==id){armed=id;toast('Bấm xoá lần nữa để xác nhận.');setTimeout(()=>{if(armed===id)armed=null},3000);return}
+ items=items.filter(i=>i.id!==id);armed=null;store();render();
+}
+function exportB(){
+ const b=new Blob([JSON.stringify({app:'nmk',bud:F.bud.value,inc:F.inc.value,items},null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nen-mua-khong-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.append(a);a.click();a.remove();URL.revokeObjectURL(a.href);
+}
+function importB(f){
+ const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result),add=clean(Array.isArray(d)?d:d.items);
+  if(!add.length)throw 0;items=add.concat(items);store();render();toast(`Đã gộp ${add.length} món (không ghi đè dữ liệu cũ).`)}catch{toast('File không hợp lệ.')}};r.readAsText(f);
+}
+
+// ---------- Hiển thị ----------
+function cool(i){const left=i.coolMs-(Date.now()-i.createdAt);
+ if(left<=0)return{ready:1,t:'Đã hạ nhiệt xong, hãy quyết định.'};
+ return{ready:0,t:`Còn ${Math.floor(left/H)} giờ ${Math.floor(left%H/6e4)} phút hạ nhiệt`}}
+function render(){
+ const by=s=>items.filter(i=>i.status===s),sum=a=>a.reduce((x,i)=>x+i.price,0);
+ $('sA').textContent=vnd(sum(by('skipped')));$('sB').textContent=vnd(sum(by('bought')));$('sP').textContent=vnd(sum(by('pending')));
+ const T={pending:'Đang chờ',bought:'Đã mua',skipped:'Đã bỏ qua'};
+ $('tabs').innerHTML=Object.keys(T).map(k=>`<button data-act="tab" data-id="${k}" class="${k===tab?'on':''}" role="tab" aria-selected="${k===tab}">${T[k]} (${by(k).length})</button>`).join('');
+ const L=by(tab);
+ $('list').innerHTML=L.length?L.map(i=>{
+  const u=i.link?` <a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">mở link</a>`:'';
+  let foot;
+  if(i.status==='pending'){const c=cool(i);
+   foot=`<div class="row"><span class="meta" data-cd="${i.id}">${c.t}</span><div style="display:flex;gap:6px">
+   ${c.ready?'':`<button data-act="ff" data-id="${i.id}" title="Tua nhanh để thử">Tua nhanh</button>`}
+   <button class="p" data-act="buy" data-id="${i.id}" ${c.ready?'':'disabled style="opacity:.45;cursor:not-allowed"'}>Đã mua</button>
+   <button data-act="srch" data-id="${i.id}">🔍 Tra cứu</button><button data-act="skip" data-id="${i.id}">Bỏ qua</button><button data-act="del" data-id="${i.id}" aria-label="Xoá">🗑</button></div></div>`}
+  else foot=`<div class="row"><span class="meta">${i.status==='bought'?'Đã chi tiền':'Đã bỏ qua và tiết kiệm'}</span><div style="display:flex;gap:6px"><button data-act="undo" data-id="${i.id}">Hoàn tác</button><button data-act="del" data-id="${i.id}" aria-label="Xoá">🗑</button></div></div>`;
+  return`<article class="it"><div class="t"><span>${esc(i.name)}<span class="tag ${i.vt}">${esc(i.label)} ${i.score||''}</span></span><span class="pr">${vnd(i.price)}</span></div>
+  <p>${esc(i.purpose||'Chưa ghi mục đích')}${u}</p>${i.reasons.length?`<p>${esc(i.reasons[0])}</p>`:''}${foot}</article>`}).join('')
+  :`<div class="empty">Chưa có món nào ở mục này.</div>`;
+ insights();
+}
+function insights(){ // nhận xét tự động từ lịch sử
+ const dec=items.filter(i=>i.status!=='pending');
+ if(dec.length<3){$('ins').textContent='';return}
+ const sk=dec.filter(i=>i.status==='skipped').length,pct=Math.round(sk/dec.length*100);
+ const lowBought=dec.filter(i=>i.status==='bought'&&i.vt==='no').length;
+ let m=`Bạn đã bỏ qua ${pct}% số món đã quyết định.`;
+ if(lowBought)m+=` Có ${lowBought} món bạn vẫn mua dù app khuyên không nên, hãy xem lại.`;
+ else if(pct>=60)m+=' Bạn đang kiểm soát chi tiêu rất tốt.';
+ $('ins').textContent=m;
+}
+function tick(){ // cập nhật đếm ngược, bật nút khi xong
+ items.filter(i=>i.status==='pending').forEach(i=>{const e=document.querySelector(`[data-cd="${i.id}"]`);if(!e)return;const c=cool(i);
+  if(c.ready&&!e.dataset.r){render();return}e.textContent=c.t})
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+ if(a==='tab'){tab=id;render()}
+ else if(a==='buy'){const it=items.find(i=>i.id===id);if(it&&cool(it).ready)setStatus(id,'bought')}
+ else if(a==='skip')setStatus(id,'skipped');
+ else if(a==='undo')setStatus(id,'pending');
+ else if(a==='del')del(id);
+ else if(a==='ff'){const it=items.find(i=>i.id===id);if(it){it.createdAt=Date.now()-it.coolMs-6e4;store();render()}}
+ else if(a==='srch'){const it=items.find(i=>i.id===id);if(it){Q.value=it.name;links();$('search').scrollIntoView({behavior:'smooth'});toast('Đã đưa vào ô tra cứu.')}}
+ else if(a==='export')exportB();
+ else if(a==='import')$('file').click();
+});
+$('file').addEventListener('change',e=>{if(e.target.files[0])importB(e.target.files[0]);e.target.value=''});
+$('save').addEventListener('click',save);
+Object.values(F).forEach(el=>{el.addEventListener('input',()=>{showVerdict();if(el===F.bud||el===F.inc)store()});el.addEventListener('change',showVerdict)});
+/* ===== TRA CỨU SẢN PHẨM ===== */
+const KW=[['review','⭐','Review chân thực','review chân thực'],['should','❓','Có nên mua','có nên mua'],['pass','♻️','Thanh lý / Pass đồ','thanh lý pass'],['cheap','🏷','Giá rẻ','giá rẻ'],['official','✔️','Chính hãng','chính hãng'],['scam','⚠️','Cảnh báo / Phốt','phốt lừa đảo'],['cmp','⚖️','So sánh','so sánh'],['bug','🔧','Lỗi thường gặp','lỗi thường gặp']];
+const E=encodeURIComponent;
+const GR=[
+['social','👥','Mạng xã hội & Cộng đồng','Đọc trải nghiệm thực tế, tìm bài pass đồ và cảnh báo lỗi từ người dùng',[
+ ['Facebook','📘','Bài viết mới nhất & hội nhóm','Mới nhất',q=>`https://www.facebook.com/search/posts/?q=${E(q)}&filters=eyJyZWNlbnRfcG9zdHM6MCI6IntcIm5hbWVcIjpcInJlY2VudF9wb3N0c1wiLFwiYXJnc1wiOlwiXCJ9In0%3D`],
+ ['TikTok','🎵','Video review ngắn & trải nghiệm thực','Video ngắn',q=>`https://www.tiktok.com/search?q=${E(q)}`],
+ ['Threads','🧵','Thảo luận nhanh & đánh giá thật','Cộng đồng',q=>`https://www.threads.net/search?q=${E(q)}`],
+ ['Reddit','👽','Đánh giá chuyên sâu từ người dùng','Chuyên sâu',q=>`https://www.reddit.com/search/?q=${E(q)}`]]],
+['search','📊','Tìm kiếm & Đánh giá','So sánh mặt bằng giá, xem thông số kỹ thuật và video mở hộp chi tiết',[
+ ['Google Search','🌐','Tổng hợp bài viết, diễn đàn & tin tức','Phổ biến',q=>`https://www.google.com/search?q=${E(q)}`],
+ ['Google Shopping','🛍','Đối chiếu giá từ nhiều cửa hàng','So giá',q=>`https://www.google.com/search?tbm=shop&q=${E(q)}`],
+ ['Websosanh.vn','⚖️','So sánh giá & nơi bán uy tín VN','Giá tốt',q=>`https://websosanh.vn/s/${E(q)}.htm`],
+ ['YouTube Review','▶️','Video mở hộp, test hiệu năng chi tiết','Video dài',q=>`https://www.youtube.com/results?search_query=${E(q)}`]]],
+['ecommerce','🏬','Sàn Thương mại điện tử','Kiểm tra gian hàng chính hãng (Mall), lượt bán và đánh giá sao thực tế',[
+ ['Shopee','🧡','Tìm sản phẩm & xem đánh giá mua hàng','Sàn TMĐT',q=>`https://shopee.vn/search?keyword=${E(q)}`],
+ ['Lazada','💙','Tra cứu LazMall & so sánh khuyến mãi','LazMall',q=>`https://www.lazada.vn/catalog/?q=${E(q)}`],
+ ['Tiki','📦','Hàng chính hãng Tiki Trading & giao nhanh','Chính hãng',q=>`https://tiki.vn/search?q=${E(q)}`]]]];
+const sel=new Set(),HK='nmk_search_hist',Q=$('q');
+const fq=()=>{const b=Q.value.trim();return b?[b,...KW.filter(k=>sel.has(k[0])).map(k=>k[3])].join(' '):''};
+function chips(){$('chips').innerHTML=KW.map(k=>`<button type="button" data-kw="${k[0]}" class="chip ${sel.has(k[0])?'on':''}">${k[1]} ${k[2]}${sel.has(k[0])?' ✓':''}</button>`).join('');$('rst').classList.toggle('hidden',!sel.size)}
+function links(){const q=fq();$('fq').innerHTML=q?esc(q):'<span class="text-slate-400 font-normal italic">Hãy nhập tên sản phẩm ở ô phía trên...</span>';
+ $('clr').classList.toggle('hidden',!Q.value.trim());
+ document.querySelectorAll('a[data-g]').forEach(a=>{a.href=q?GR[+a.dataset.g][4][+a.dataset.i][4](q):'#'})}
+function plat(){$('plat').innerHTML=GR.map((g,gi)=>`<div class="box !p-5"><div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-brand-100"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center text-lg">${g[1]}</span><div><h3 class="font-display font-bold text-base sm:text-lg text-slate-900">${g[2]}</h3><p class="text-xs text-slate-500">${g[3]}</p></div></div><button type="button" data-og="${gi}" class="gbtn">Mở tất cả ↗</button></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 ${g[4].length>3?'lg:grid-cols-4':'lg:grid-cols-3'} gap-3.5">${g[4].map((p,pi)=>`<a data-g="${gi}" data-i="${pi}" href="#" target="_blank" rel="noopener noreferrer" class="pc"><div class="flex justify-between items-start"><span class="w-10 h-10 rounded-xl bg-white border border-brand-200 flex items-center justify-center text-lg">${p[1]}</span><span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">${p[3]}</span></div><div class="font-display font-bold text-sm sm:text-base text-slate-900">${p[0]} ↗</div><p class="text-xs text-slate-500">${p[2]}</p></a>`).join('')}</div></div>`).join('')}
+const hist=()=>{try{return JSON.parse(localStorage.getItem(HK)||'[]').filter(x=>typeof x==='string').slice(0,10)}catch{return[]}};
+function addHist(n){try{localStorage.setItem(HK,JSON.stringify([n,...hist().filter(x=>x.toLowerCase()!==n.toLowerCase())].slice(0,10)))}catch{}drawHist()}
+function drawHist(){const h=hist();$('hs').classList.toggle('hidden',!h.length);$('hl').innerHTML=h.map((x,i)=>`<button type="button" data-h="${i}" class="chip">🔎 ${esc(x)}</button>`).join('')}
+function copyQ(){const q=fq();if(!q){toast('Nhập tên sản phẩm trước khi copy nhé.');Q.focus();return}
+ const ok=()=>toast('Đã sao chép: '+q),fb=()=>{try{const t=document.createElement('textarea');t.value=q;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();document.execCommand('copy');t.remove();ok()}catch{toast('Không copy được, hãy bôi đen và copy thủ công.')}};
+ navigator.clipboard?.writeText?navigator.clipboard.writeText(q).then(ok,fb):fb()}
+function openAll(gi){const q=fq();if(!q){toast('Hãy nhập tên sản phẩm trước khi mở đồng loạt.');Q.focus();return}
+ addHist(Q.value.trim());GR[gi][4].forEach(p=>window.open(p[4](q),'_blank','noopener,noreferrer'));toast(`Đang mở ${GR[gi][4].length} tab. Nếu bị chặn, hãy cho phép pop-up.`)}
+document.addEventListener('click',e=>{
+ const t=e.target;let b;
+ if(b=t.closest('[data-kw]')){const k=b.dataset.kw;sel.has(k)?sel.delete(k):sel.add(k);chips();links()}
+ else if(t.closest('#rst')){sel.clear();chips();links()}
+ else if(t.closest('#clr')){Q.value='';links();Q.focus()}
+ else if(b=t.closest('[data-h]')){Q.value=hist()[+b.dataset.h]||'';links();Q.focus()}
+ else if(t.closest('#hclr')){try{localStorage.removeItem(HK)}catch{}drawHist()}
+ else if(t.closest('#cp'))copyQ();
+ else if(b=t.closest('[data-og]'))openAll(+b.dataset.og);
+ else if(t.closest('#tocon')){const n=Q.value.trim();if(!n){toast('Nhập tên sản phẩm trước đã.');Q.focus();return}
+  F.name.value=n;addHist(n);showVerdict();$('consider').scrollIntoView({behavior:'smooth'});setTimeout(()=>F.price.focus({preventScroll:true}),500);toast('Đã đưa vào form cân nhắc, nhập giá để chấm điểm.')}
+ else if(t.closest('#fromform')){Q.value=F.name.value.trim();links();$('search').scrollIntoView({behavior:'smooth'});Q.focus({preventScroll:true})}
+ else if(b=t.closest('a[data-g]')){if(!Q.value.trim()){e.preventDefault();toast('Bạn chưa nhập tên sản phẩm cần tìm.');Q.focus()}else addHist(Q.value.trim())}
+});
+Q.addEventListener('input',links);
+Q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}});
+chips();plat();drawHist();links();
+load();render();showVerdict();setInterval(tick,1000);
+</script>
 </body>
 </html>
