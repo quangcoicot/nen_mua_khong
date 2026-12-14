@@ -22,27 +22,38 @@ keyframes:{float:{'0%,100%':{transform:'translateY(0) rotate(0)'},'50%':{transfo
 .chip.on{@apply bg-brand-500 text-white border-brand-500 shadow-sm}
 .gbtn{@apply px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-500 text-brand-600 hover:text-white border border-brand-200 hover:border-brand-500 font-semibold text-xs sm:text-sm transition active:scale-95}
 .pc{@apply flex flex-col gap-2.5 text-left p-4 rounded-2xl bg-brand-50/40 hover:bg-white border border-brand-200/70 hover:border-brand-500 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-500/15 active:scale-[0.98]}
-.inp{@apply w-full px-3.5 py-2.5 rounded-xl bg-brand-50/50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15}
-.lbl{@apply block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5 mt-4}
-.box{@apply bg-white rounded-3xl border border-brand-200/80 p-5 sm:p-7}
-.ck{@apply flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 mt-3 cursor-pointer}
-.ck input{@apply w-4 h-4 accent-brand-500}
-.v{@apply mt-5 p-4 rounded-2xl bg-slate-50 border-l-4 border-slate-300 transition-all}
+.inp{@apply w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder-slate-400 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15}
+.lbl{@apply block text-xs sm:text-[13px] font-semibold text-slate-600 mb-1.5}
+.fg{@apply mt-6}
+.fh{@apply font-display font-bold text-sm text-slate-800 pb-2 mb-3.5 border-b border-brand-100}
+.fgrid{@apply grid grid-cols-1 sm:grid-cols-2 gap-3.5}
+.bt{@apply flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-white border border-brand-200/80 text-left transition hover:border-brand-500}
+.bt i{@apply not-italic w-10 h-10 shrink-0 rounded-xl bg-brand-100 flex items-center justify-center text-lg transition}
+.bt b{@apply block font-display font-bold text-sm sm:text-base text-slate-900}
+.bt small{@apply hidden sm:block text-xs text-slate-500 mt-0.5 leading-snug}
+.bt.on{@apply bg-brand-500 border-brand-500 shadow-md shadow-brand-500/25}
+.bt.on i{@apply bg-white/20}.bt.on b{@apply text-white}.bt.on small{@apply text-brand-100}
+.nt{@apply px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-50 text-brand-600 border border-brand-200 hover:bg-brand-100 transition}
+.nt.on{@apply bg-brand-500 text-white border-brand-500 hover:bg-brand-500}
+.box{@apply bg-white rounded-2xl border border-brand-200/80 p-5 sm:p-6}
+.ck{@apply flex items-start gap-2.5 text-xs sm:text-[13px] font-medium text-slate-700 mt-3 cursor-pointer}
+.ck input{@apply mt-0.5 shrink-0 w-4 h-4 accent-brand-500}
+.v{@apply mt-6 p-4 rounded-xl bg-slate-50 border-l-4 border-slate-300 transition-all}
 .v.ok{@apply bg-emerald-50 border-emerald-500}.v.wa{@apply bg-sun-50 border-sun-400}.v.no{@apply bg-rose-50 border-rose-500}
 .v h3{@apply font-display font-extrabold text-base text-slate-800}
 .v.ok h3{@apply text-emerald-700}.v.wa h3{@apply text-amber-800}.v.no h3{@apply text-rose-700}
 .v ul{@apply mt-2 space-y-1 list-disc list-inside text-xs sm:text-[13px] text-slate-700}
 .meta{@apply text-xs text-slate-500 mt-2}
 .bar{@apply h-1.5 rounded-full bg-slate-200 mt-2 overflow-hidden}.bar i{@apply block h-full bg-brand-500 transition-all}
-.main{@apply w-full mt-5 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-display font-bold shadow-lg shadow-brand-500/30 transition active:scale-[0.99]}
+.main{@apply w-full mt-4 py-3 px-5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-display font-bold shadow-md shadow-brand-500/25 transition active:scale-[0.99]}
 .tabs{@apply inline-flex p-1 rounded-2xl bg-brand-50 border border-brand-200/70 flex-wrap}
 .tabs button{@apply px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-600 transition}
 .tabs button.on{@apply bg-brand-500 text-white font-bold shadow-sm hover:text-white}
-.it{@apply p-4 rounded-2xl bg-brand-50/40 hover:bg-white border border-brand-200/70 transition mb-3.5}
+.it{@apply p-4 rounded-xl bg-brand-50/40 hover:bg-white border border-brand-200/70 transition mb-3.5}
 .it .t{@apply flex items-start justify-between gap-3 font-display font-bold text-base text-slate-900}
 .pr{@apply font-display font-extrabold text-brand-600 shrink-0}
 .it p{@apply mt-2 text-xs text-slate-500}
-.tag{@apply ml-2 text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-md align-middle}
+.tag{@apply ml-2 text-[11px] font-bold px-2 py-0.5 rounded-md align-middle}
 .tag.ok{@apply bg-emerald-100 text-emerald-700}.tag.wa{@apply bg-sun-100 text-amber-800 border border-sun-300/70}.tag.no{@apply bg-rose-100 text-rose-700}
 .row{@apply mt-3 pt-3 border-t border-brand-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5}
 .row .meta{@apply mt-0 font-semibold text-amber-700}
@@ -50,8 +61,8 @@ keyframes:{float:{'0%,100%':{transform:'translateY(0) rotate(0)'},'50%':{transfo
 .it button.p{@apply bg-brand-600 hover:bg-brand-700 text-white border-brand-600}
 .it button:disabled{@apply opacity-40 cursor-not-allowed}
 .empty{@apply py-12 px-4 text-center rounded-2xl bg-brand-50/40 border border-dashed border-brand-200 text-sm text-slate-500}
-.stat{@apply bg-white rounded-3xl p-5 sm:p-6 relative overflow-hidden transition hover:-translate-y-0.5}
-.stat small{@apply text-xs sm:text-sm font-bold text-slate-500 uppercase tracking-wider}
+.stat{@apply bg-white rounded-2xl p-4 sm:p-5 relative overflow-hidden transition hover:-translate-y-0.5}
+.stat small{@apply text-xs sm:text-sm font-semibold text-slate-500}
 .stat div{@apply font-display font-extrabold text-2xl sm:text-3xl tracking-tight mt-2}
 .fl{@apply hidden sm:flex items-center justify-center w-14 h-14 rounded-2xl bg-white/95 border border-brand-200 shadow-md text-2xl absolute}
 }
@@ -59,9 +70,10 @@ keyframes:{float:{'0%,100%':{transform:'translateY(0) rotate(0)'},'50%':{transfo
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background-color:#F8FAFC;background-image:radial-gradient(rgba(37,99,235,.16) 1.4px,transparent 1.4px),linear-gradient(to right,rgba(37,99,235,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(37,99,235,.04) 1px,transparent 1px);background-size:24px 24px,48px 48px,48px 48px}
-.box,.stat{box-shadow:0 12px 32px -10px rgba(37,99,235,.14),0 4px 12px -4px rgba(15,23,42,.04)}
-.hero{box-shadow:0 24px 50px -15px rgba(37,99,235,.2),0 8px 20px -6px rgba(15,23,42,.05)}
+body{background:#F8FAFC}
+.box,.stat{box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px -14px rgba(37,99,235,.18)}
+.hero{box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 34px -16px rgba(37,99,235,.22)}
+select.inp{-webkit-appearance:none;appearance:none;padding-right:2.25rem;background-repeat:no-repeat;background-position:right .8rem center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield}
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#93C5FD;border-radius:9999px}
 #toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;z-index:50;display:grid;gap:8px}
@@ -69,51 +81,40 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 </style>
 </head>
 <body class="font-sans text-slate-800 antialiased min-h-screen flex flex-col relative overflow-x-hidden selection:bg-brand-500 selection:text-white">
-<div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
-<div class="absolute -top-28 -right-28 w-[30rem] h-[30rem] bg-gradient-to-br from-brand-200/45 via-sun-100/40 to-transparent rounded-full blur-3xl"></div>
-<div class="absolute -bottom-32 -left-32 w-[30rem] h-[30rem] bg-gradient-to-tr from-brand-200/40 via-emerald-100/35 to-transparent rounded-full blur-3xl"></div>
-<svg class="hidden md:block absolute bottom-6 left-0 w-72 h-72 text-brand-300/30" viewBox="0 0 240 240" fill="none"><path d="M-20 45 C 45 20, 75 110, 145 85 C 215 60, 200 165, 260 140" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M-20 75 C 45 50, 75 140, 145 115 C 215 90, 200 195, 260 170" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" stroke-linecap="round"/></svg>
-<svg class="hidden md:block absolute bottom-4 right-4 w-72 h-72 text-brand-300/30" viewBox="0 0 240 240" fill="none"><circle cx="180" cy="180" r="45" stroke="currentColor" stroke-width="2"/><circle cx="180" cy="180" r="72" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 8"/><circle cx="180" cy="180" r="98" stroke="currentColor" stroke-width="1"/></svg>
-</div>
-
 <nav class="relative z-20 bg-white/85 backdrop-blur-md border-b border-brand-100 sticky top-0">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
 <a href="#" class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center text-white shadow-sm">🛡</div>
 <span class="font-display font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">Nên Mua <span class="text-brand-500">Không?</span></span></a>
-<div class="flex gap-2"><a href="#search" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-brand-50 hover:bg-brand-500 text-brand-600 hover:text-white border border-brand-200 hover:border-brand-500 transition">🔍 Tra cứu</a><a href="#consider" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-brand-50 hover:bg-brand-500 text-brand-600 hover:text-white border border-brand-200 hover:border-brand-500 transition">⚖️ Cân nhắc</a></div>
+<div class="flex gap-2"><button type="button" data-tab="search" class="nt">🔍 Tra cứu</button><button type="button" data-tab="consider" class="nt">⚖️ Cân nhắc</button></div>
 </div></nav>
 
-<section class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-4 sm:pb-6">
-<div class="hero relative rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-br from-white via-brand-50/90 to-sun-50/90 border border-brand-200/90 overflow-hidden px-6 py-12 sm:px-12 sm:py-16 lg:py-20 text-center">
-<div class="pointer-events-none absolute inset-0 overflow-hidden">
-<div class="absolute inset-0 opacity-45" style="background-image:radial-gradient(#2563EB 1.2px,transparent 1.2px);background-size:22px 22px"></div>
-<div class="absolute -top-20 -left-20 w-72 h-72 bg-gradient-to-br from-brand-400/25 to-sky-300/15 rounded-full blur-2xl"></div>
-<div class="absolute -bottom-24 -right-24 w-80 h-80 bg-gradient-to-tl from-sun-400/25 to-brand-300/15 rounded-full blur-2xl"></div>
-<svg class="absolute top-0 right-0 w-72 sm:w-96 h-72 sm:h-96 text-brand-400/25" viewBox="0 0 300 300" fill="none"><path d="M40 -20 C 90 60, 180 40, 210 120 C 240 200, 310 180, 340 260" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M80 -20 C 130 60, 220 40, 250 120 C 280 200, 350 180, 380 260" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" stroke-linecap="round"/><circle cx="235" cy="65" r="36" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5"/><circle cx="235" cy="65" r="56" stroke="currentColor" stroke-width="1"/></svg>
-<svg class="absolute bottom-0 left-0 w-64 sm:w-80 h-64 sm:h-80 text-brand-400/25" viewBox="0 0 260 260" fill="none"><circle cx="40" cy="220" r="55" stroke="currentColor" stroke-width="2"/><circle cx="40" cy="220" r="85" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 6"/><circle cx="40" cy="220" r="115" stroke="currentColor" stroke-width="1"/></svg>
-<div class="fl top-10 left-10 animate-float-slow">🛍</div><div class="fl top-12 right-12 animate-float-rev">🛡</div>
-<div class="fl !w-12 !h-12 !text-xl bottom-10 left-16 animate-float-rev border-sun-300">✨</div><div class="fl !w-12 !h-12 !text-xl bottom-12 right-16 animate-float-slow border-emerald-200">🐷</div>
+<section class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+<div class="hero rounded-2xl bg-gradient-to-br from-white via-brand-50/90 to-sun-50/90 border border-brand-200/80 px-6 py-7 sm:px-10 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="max-w-xl">
+<h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">Nên mua <span class="text-brand-500">không?</span></h1>
+<p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">Tra cứu giá và review đa kênh, rồi chấm điểm khách quan và chờ hạ nhiệt trước khi xuống tiền.</p>
+<ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs sm:text-[13px] font-medium text-slate-600"><li>🔎 Tra cứu 11 nền tảng</li><li>✅ Chấm điểm thông minh</li><li>⏳ Hạ nhiệt theo giá</li><li>🐷 Đo tiền tiết kiệm</li></ul>
 </div>
-<div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-brand-200 shadow-sm text-brand-600 text-xs sm:text-sm font-bold tracking-wide mb-5"><span class="w-2 h-2 rounded-full bg-sun-400 ring-2 ring-brand-500/30 animate-ping"></span>TRỢ LÝ CHI TIÊU TỈNH TÁO • HẠ NHIỆT THÔNG MINH</div>
-<h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight leading-[1.15] uppercase">NÊN MUA <span class="bg-gradient-to-r from-brand-600 via-brand-500 to-sky-500 bg-clip-text text-transparent">KHÔNG?</span></h1>
-<p class="mt-4 sm:mt-5 text-sm sm:text-lg text-slate-600 font-medium max-w-2xl leading-relaxed">Tra cứu giá và review đa kênh, rồi chấm điểm khách quan và chờ hạ nhiệt trước khi xuống tiền.</p>
-<a href="#search" class="mt-7 sm:mt-9 w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-display font-bold text-sm sm:text-base shadow-xl shadow-brand-500/30 flex items-center justify-center gap-2.5 transition hover:-translate-y-0.5 active:scale-95">Bắt đầu cân nhắc ngay <span class="text-sun-300">↓</span></a>
-<div class="mt-8 pt-6 border-t border-brand-200/70 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-600"><span>🔎 Tra cứu 11 nền tảng</span><span>✅ Chấm điểm thông minh</span><span>⏳ Hạ nhiệt theo giá</span><span>🐷 Đo tiền tiết kiệm</span></div>
-</div></div></section>
+</div></section>
 
-<main id="dashboard" class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-12 space-y-6 sm:space-y-8 scroll-mt-14">
+<main id="dashboard" class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-12 space-y-5 sm:space-y-6 scroll-mt-14">
+<div id="tabbar" class="grid grid-cols-2 gap-3 sm:gap-4" role="tablist">
+<button type="button" data-tab="search" role="tab" class="bt"><i>🔍</i><span><b>Tra cứu</b><small>Giá, review và cộng đồng trên 11 nền tảng</small></span></button>
+<button type="button" data-tab="consider" role="tab" class="bt"><i>⚖️</i><span><b>Cân nhắc</b><small>Chấm điểm và chờ hạ nhiệt trước khi mua</small></span></button>
+</div>
+<div id="p-search">
 <section id="search" class="box relative overflow-hidden scroll-mt-16">
-<div class="text-center max-w-2xl mx-auto mb-6"><h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">Bạn đang muốn tìm hiểu <span class="text-brand-500">sản phẩm</span> nào?</h2><p class="text-xs sm:text-sm text-slate-500 mt-1.5">Gõ một lần, chọn từ khóa mở rộng rồi bấm vào nền tảng muốn tra cứu. Ưng món nào thì đưa thẳng sang bước cân nhắc bên dưới.</p></div>
+<div class="text-center max-w-2xl mx-auto mb-6"><h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight">Bạn đang muốn tìm hiểu <span class="text-brand-500">sản phẩm</span> nào?</h2><p class="text-xs sm:text-sm text-slate-500 mt-1.5">Gõ một lần, chọn từ khóa mở rộng rồi bấm vào nền tảng muốn tra cứu. Ưng món nào thì đưa thẳng sang bước cân nhắc bên dưới.</p></div>
 <div class="max-w-3xl mx-auto">
-<div class="relative flex items-center"><span class="absolute left-4 text-lg pointer-events-none">🔍</span><input id="q" autocomplete="off" placeholder="Ví dụ: Tai nghe Sony WH-1000XM5, Nồi chiên không dầu Philips..." class="inp !pl-12 !pr-36 !py-4 !text-base !border-2 !border-brand-200 !rounded-2xl font-medium"><button type="button" id="clr" class="hidden absolute right-28 sm:right-32 w-8 h-8 rounded-full bg-slate-200/80 hover:bg-brand-100 text-slate-600" aria-label="Xoá">✕</button><a id="go" data-g="1" data-i="0" href="#" target="_blank" rel="noopener noreferrer" class="absolute right-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-display font-bold text-xs sm:text-sm shadow-md shadow-brand-500/30">Tìm ngay →</a></div>
-<div class="mt-5"><div class="flex justify-between items-center mb-2.5"><span class="text-xs font-bold uppercase tracking-wider text-slate-500">✨ Từ khóa thông minh</span><button type="button" id="rst" class="hidden text-xs font-semibold text-brand-600 hover:underline">Bỏ chọn tất cả</button></div><div id="chips" class="flex flex-wrap gap-2"></div></div>
-<div class="mt-5 p-4 rounded-2xl bg-gradient-to-r from-brand-50 to-sun-50/70 border border-brand-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div class="min-w-0 flex-1"><span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 block mb-0.5">Chuỗi từ khóa hoàn chỉnh:</span><p id="fq" class="text-sm sm:text-base font-bold text-slate-800 truncate"></p></div><div class="flex gap-2 shrink-0"><button type="button" id="cp" class="gbtn">📋 Copy</button><button type="button" id="tocon" class="gbtn !bg-brand-500 !text-white">➕ Đưa vào cân nhắc</button></div></div>
+<div class="relative flex items-center"><span class="absolute left-4 text-lg pointer-events-none">🔍</span><input id="q" autocomplete="off" placeholder="Ví dụ: Tai nghe Sony WH-1000XM5, Nồi chiên không dầu Philips..." class="inp !pl-12 !pr-36 !py-3.5 !text-base !border-brand-200 !rounded-xl font-medium"><button type="button" id="clr" class="hidden absolute right-28 sm:right-32 w-8 h-8 rounded-full bg-slate-200/80 hover:bg-brand-100 text-slate-600" aria-label="Xoá">✕</button><a id="go" data-g="1" data-i="0" href="#" target="_blank" rel="noopener noreferrer" class="absolute right-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-display font-bold text-xs sm:text-sm shadow-md shadow-brand-500/30">Tìm ngay →</a></div>
+<div class="mt-5"><div class="flex justify-between items-center mb-2.5"><span class="text-sm font-semibold text-slate-700">✨ Từ khóa thông minh</span><button type="button" id="rst" class="hidden text-xs font-semibold text-brand-600 hover:underline">Bỏ chọn tất cả</button></div><div id="chips" class="flex flex-wrap gap-2"></div></div>
+<div class="mt-5 p-4 rounded-2xl bg-gradient-to-r from-brand-50 to-sun-50/70 border border-brand-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div class="min-w-0 flex-1"><span class="text-xs font-semibold text-brand-600 block mb-0.5">Chuỗi từ khóa hoàn chỉnh:</span><p id="fq" class="text-sm sm:text-base font-bold text-slate-800 truncate"></p></div><div class="flex gap-2 shrink-0"><button type="button" id="cp" class="gbtn">📋 Copy</button><button type="button" id="tocon" class="gbtn !bg-brand-500 !text-white">➕ Đưa vào cân nhắc</button></div></div>
 <div id="hs" class="hidden mt-5 pt-4 border-t border-brand-100"><div class="flex justify-between mb-2"><span class="text-xs font-semibold text-slate-500">🕘 Sản phẩm vừa tra cứu:</span><button type="button" id="hclr" class="text-xs text-slate-400 hover:text-rose-500">Xóa lịch sử</button></div><div id="hl" class="flex flex-wrap gap-2"></div></div>
 </div>
-<div id="plat" class="space-y-5 mt-8"></div>
+<div id="plat" class="space-y-4 mt-7"></div>
 </section>
-<div id="consider" class="scroll-mt-16"></div>
+</div>
+<div id="p-consider" class="hidden space-y-5 sm:space-y-6">
 <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
 <div class="stat border border-emerald-200/90"><small>Đã tránh được</small><div id="sA" class="text-emerald-600"></div><p class="text-xs text-slate-400 mt-1">Tiền tiết kiệm từ các món đã bỏ qua</p></div>
 <div class="stat border border-brand-200/80"><small>Đã mua</small><div id="sB" class="text-brand-600"></div><p class="text-xs text-slate-400 mt-1">Tổng chi tiêu các món đã quyết định mua</p></div>
@@ -123,18 +124,25 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
 <section class="box lg:col-span-5">
 <h2 class="font-display font-extrabold text-xl text-slate-900 flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl bg-brand-100 flex items-center justify-center text-base">✏️</span>Món muốn mua</h2>
-<label class="lbl" for="name">Tên sản phẩm <span class="text-brand-500">*</span></label><input id="name" class="inp" placeholder="Ví dụ: Tai nghe không dây"><button type="button" id="fromform" class="mt-1.5 text-xs font-semibold text-brand-600 hover:underline">🔍 Tra cứu giá & review món này</button>
-<div class="grid sm:grid-cols-2 gap-3.5"><div><label class="lbl" for="price">Giá (VNĐ) <span class="text-brand-500">*</span></label><input id="price" type="number" min="0" step="1000" class="inp" placeholder="1500000"></div>
-<div><label class="lbl" for="link">Đường link</label><input id="link" type="url" class="inp" placeholder="https://..."></div></div>
-<label class="lbl" for="purpose">Mua để làm gì?</label><input id="purpose" class="inp" placeholder="Ví dụ: nghe nhạc khi đi làm">
-<div class="grid sm:grid-cols-2 gap-3.5"><div><label class="lbl" for="urg">Mức cấp thiết</label><select id="urg" class="inp"><option value="critical">Cực kỳ cần thiết</option><option value="needed" selected>Khá cần</option><option value="nice">Có cũng được</option><option value="impulse">Chỉ là nhất thời / Giải trí</option></select></div>
-<div><label class="lbl" for="freq">Tần suất dùng</label><select id="freq" class="inp"><option value="daily">Hằng ngày</option><option value="weekly" selected>Hằng tuần</option><option value="monthly">Vài lần mỗi tháng</option><option value="rarely">Hiếm khi dùng</option></select></div></div>
-<div class="grid sm:grid-cols-2 gap-3.5"><div><label class="lbl" for="ex">Đã có món tương tự?</label><select id="ex" class="inp"><option value="none">Chưa có</option><option value="broken">Có nhưng đã cũ / hỏng</option><option value="extra">Đã có món dùng tốt</option></select></div>
-<div><label class="lbl" for="life">Dùng được bao lâu?</label><select id="life" class="inp"><option value="1">Khoảng 1 năm</option><option value="2" selected>Khoảng 2 năm</option><option value="4">Khoảng 4 năm</option><option value="8">8 năm trở lên</option></select></div></div>
-<div class="grid sm:grid-cols-2 gap-3.5"><div><label class="lbl" for="bud">Ngân sách còn lại (VNĐ)</label><input id="bud" type="number" min="0" step="10000" class="inp" placeholder="2000000"></div>
-<div><label class="lbl" for="inc">Thu nhập/tháng (tuỳ chọn)</label><input id="inc" type="number" min="0" step="100000" class="inp" placeholder="12000000"></div></div>
+<p class="text-xs sm:text-[13px] text-slate-500 mt-2">Điền càng đủ, điểm chấm càng sát thực tế.</p>
+<div class="fg"><h3 class="fh">Về món đồ</h3><div class="fgrid">
+<div class="sm:col-span-2"><label class="lbl" for="name">Tên sản phẩm <span class="text-brand-500">*</span></label><input id="name" class="inp" placeholder="Ví dụ: Tai nghe không dây"><button type="button" id="fromform" class="mt-2 text-xs font-semibold text-brand-600 hover:underline">🔍 Tra cứu giá & review món này</button></div>
+<div><label class="lbl" for="price">Giá (VNĐ) <span class="text-brand-500">*</span></label><input id="price" type="number" min="0" step="1000" class="inp" placeholder="1500000"></div>
+<div><label class="lbl" for="link">Đường link</label><input id="link" type="url" class="inp" placeholder="https://..."></div>
+<div class="sm:col-span-2"><label class="lbl" for="purpose">Mua để làm gì?</label><input id="purpose" class="inp" placeholder="Ví dụ: nghe nhạc khi đi làm"></div>
+</div></div>
+<div class="fg"><h3 class="fh">Mức độ cần thiết</h3><div class="fgrid">
+<div><label class="lbl" for="urg">Mức cấp thiết</label><select id="urg" class="inp"><option value="critical">Cực kỳ cần thiết</option><option value="needed" selected>Khá cần</option><option value="nice">Có cũng được</option><option value="impulse">Chỉ là nhất thời / Giải trí</option></select></div>
+<div><label class="lbl" for="freq">Tần suất dùng</label><select id="freq" class="inp"><option value="daily">Hằng ngày</option><option value="weekly" selected>Hằng tuần</option><option value="monthly">Vài lần mỗi tháng</option><option value="rarely">Hiếm khi dùng</option></select></div>
+<div><label class="lbl" for="ex">Đã có món tương tự?</label><select id="ex" class="inp"><option value="none">Chưa có</option><option value="broken">Có nhưng đã cũ / hỏng</option><option value="extra">Đã có món dùng tốt</option></select></div>
+<div><label class="lbl" for="life">Dùng được bao lâu?</label><select id="life" class="inp"><option value="1">Khoảng 1 năm</option><option value="2" selected>Khoảng 2 năm</option><option value="4">Khoảng 4 năm</option><option value="8">8 năm trở lên</option></select></div>
+</div></div>
+<div class="fg"><h3 class="fh">Tài chính của bạn</h3><div class="fgrid">
+<div><label class="lbl" for="bud">Ngân sách còn lại (VNĐ)</label><input id="bud" type="number" min="0" step="10000" class="inp" placeholder="2000000"></div>
+<div><label class="lbl" for="inc">Thu nhập/tháng (tuỳ chọn)</label><input id="inc" type="number" min="0" step="100000" class="inp" placeholder="12000000"></div>
+</div>
 <label class="ck"><input type="checkbox" id="fomo"> Đang bị kích thích bởi giảm giá / flash sale / thấy người khác mua</label>
-<label class="ck"><input type="checkbox" id="wish"> Tôi đã muốn món này hơn 2 tuần rồi</label>
+<label class="ck"><input type="checkbox" id="wish"> Tôi đã muốn món này hơn 2 tuần rồi</label></div>
 <div class="v" id="vb"><h3>Chưa có gợi ý</h3><div class="meta">Nhập giá và ngân sách để xem kết quả.</div></div>
 <button class="main" id="save">🔖 Lưu vào danh sách</button>
 </section>
@@ -151,6 +159,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <div class="flex gap-2.5"><button data-act="export">⬇ Xuất file backup</button><button data-act="import">⬆ Nhập từ file (gộp)</button><input type="file" id="file" accept=".json" hidden></div>
 <p class="text-xs text-slate-400">Dữ liệu lưu tự động trên trình duyệt này.</p></div>
 </section>
+</div>
 </div>
 </main>
 <footer class="relative z-10 bg-white/85 border-t border-brand-100 py-5"><div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
@@ -310,7 +319,7 @@ document.addEventListener('click',e=>{
  else if(a==='undo')setStatus(id,'pending');
  else if(a==='del')del(id);
  else if(a==='ff'){const it=items.find(i=>i.id===id);if(it){it.createdAt=Date.now()-it.coolMs-6e4;store();render()}}
- else if(a==='srch'){const it=items.find(i=>i.id===id);if(it){Q.value=it.name;links();$('search').scrollIntoView({behavior:'smooth'});toast('Đã đưa vào ô tra cứu.')}}
+ else if(a==='srch'){const it=items.find(i=>i.id===id);if(it){Q.value=it.name;links();showTab('search');toast('Đã đưa vào ô tra cứu.')}}
  else if(a==='export')exportB();
  else if(a==='import')$('file').click();
 });
@@ -341,8 +350,8 @@ function chips(){$('chips').innerHTML=KW.map(k=>`<button type="button" data-kw="
 function links(){const q=fq();$('fq').innerHTML=q?esc(q):'<span class="text-slate-400 font-normal italic">Hãy nhập tên sản phẩm ở ô phía trên...</span>';
  $('clr').classList.toggle('hidden',!Q.value.trim());
  document.querySelectorAll('a[data-g]').forEach(a=>{a.href=q?GR[+a.dataset.g][4][+a.dataset.i][4](q):'#'})}
-function plat(){$('plat').innerHTML=GR.map((g,gi)=>`<div class="box !p-5"><div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-brand-100"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center text-lg">${g[1]}</span><div><h3 class="font-display font-bold text-base sm:text-lg text-slate-900">${g[2]}</h3><p class="text-xs text-slate-500">${g[3]}</p></div></div><button type="button" data-og="${gi}" class="gbtn">Mở tất cả ↗</button></div>
-<div class="grid grid-cols-1 sm:grid-cols-2 ${g[4].length>3?'lg:grid-cols-4':'lg:grid-cols-3'} gap-3.5">${g[4].map((p,pi)=>`<a data-g="${gi}" data-i="${pi}" href="#" target="_blank" rel="noopener noreferrer" class="pc"><div class="flex justify-between items-start"><span class="w-10 h-10 rounded-xl bg-white border border-brand-200 flex items-center justify-center text-lg">${p[1]}</span><span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">${p[3]}</span></div><div class="font-display font-bold text-sm sm:text-base text-slate-900">${p[0]} ↗</div><p class="text-xs text-slate-500">${p[2]}</p></a>`).join('')}</div></div>`).join('')}
+function plat(){$('plat').innerHTML=GR.map((g,gi)=>`<div class="rounded-2xl border border-brand-100 bg-white p-4 sm:p-5"><div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-brand-100"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center text-lg">${g[1]}</span><div><h3 class="font-display font-bold text-base sm:text-lg text-slate-900">${g[2]}</h3><p class="text-xs text-slate-500">${g[3]}</p></div></div><button type="button" data-og="${gi}" class="gbtn">Mở tất cả ↗</button></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 ${g[4].length>3?'lg:grid-cols-4':'lg:grid-cols-3'} gap-3.5">${g[4].map((p,pi)=>`<a data-g="${gi}" data-i="${pi}" href="#" target="_blank" rel="noopener noreferrer" class="pc"><div class="flex justify-between items-start"><span class="w-10 h-10 rounded-xl bg-white border border-brand-200 flex items-center justify-center text-lg">${p[1]}</span><span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">${p[3]}</span></div><div class="font-display font-bold text-sm sm:text-base text-slate-900">${p[0]} ↗</div><p class="text-xs text-slate-500">${p[2]}</p></a>`).join('')}</div></div>`).join('')}
 const hist=()=>{try{return JSON.parse(localStorage.getItem(HK)||'[]').filter(x=>typeof x==='string').slice(0,10)}catch{return[]}};
 function addHist(n){try{localStorage.setItem(HK,JSON.stringify([n,...hist().filter(x=>x.toLowerCase()!==n.toLowerCase())].slice(0,10)))}catch{}drawHist()}
 function drawHist(){const h=hist();$('hs').classList.toggle('hidden',!h.length);$('hl').innerHTML=h.map((x,i)=>`<button type="button" data-h="${i}" class="chip">🔎 ${esc(x)}</button>`).join('')}
@@ -361,12 +370,20 @@ document.addEventListener('click',e=>{
  else if(t.closest('#cp'))copyQ();
  else if(b=t.closest('[data-og]'))openAll(+b.dataset.og);
  else if(t.closest('#tocon')){const n=Q.value.trim();if(!n){toast('Nhập tên sản phẩm trước đã.');Q.focus();return}
-  F.name.value=n;addHist(n);showVerdict();$('consider').scrollIntoView({behavior:'smooth'});setTimeout(()=>F.price.focus({preventScroll:true}),500);toast('Đã đưa vào form cân nhắc, nhập giá để chấm điểm.')}
- else if(t.closest('#fromform')){Q.value=F.name.value.trim();links();$('search').scrollIntoView({behavior:'smooth'});Q.focus({preventScroll:true})}
+  F.name.value=n;addHist(n);showVerdict();showTab('consider');setTimeout(()=>F.price.focus({preventScroll:true}),500);toast('Đã đưa vào form cân nhắc, nhập giá để chấm điểm.')}
+ else if(t.closest('#fromform')){Q.value=F.name.value.trim();links();showTab('search');Q.focus({preventScroll:true})}
  else if(b=t.closest('a[data-g]')){if(!Q.value.trim()){e.preventDefault();toast('Bạn chưa nhập tên sản phẩm cần tìm.');Q.focus()}else addHist(Q.value.trim())}
 });
 Q.addEventListener('input',links);
 Q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}});
+function showTab(n){
+ ['search','consider'].forEach(k=>$('p-'+k).classList.toggle('hidden',k!==n));
+ document.querySelectorAll('button[data-tab]').forEach(b=>{const on=b.dataset.tab===n;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ try{history.replaceState(null,'','#'+n)}catch{}
+ const r=$('tabbar').getBoundingClientRect();if(r.top<0)window.scrollTo({top:scrollY+r.top-70,behavior:'smooth'})
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)showTab(b.dataset.tab)});
+showTab(location.hash==='#consider'?'consider':'search');
 chips();plat();drawHist();links();
 load();render();showVerdict();setInterval(tick,1000);
 </script>
