@@ -2,13 +2,6 @@
 
 Trợ lý cân nhắc chi tiêu chạy ngay trên trình duyệt. Gõ tên món đồ để tra giá và review trên nhiều nền tảng, sau đó chấm điểm xem có nên mua không và chờ hạ nhiệt trước khi xuống tiền.
 
-Cả app nằm trong một file `nen-mua-khong.html`, không cần cài đặt hay chạy server.
-
-## Cách dùng
-
-1. Mở `nen-mua-khong.html` bằng trình duyệt (Chrome, Edge, Safari, Firefox đều được).
-2. Cần có mạng để tải Tailwind CSS và font từ CDN.
-
 ## Hai tab chính
 
 ### Tra cứu
